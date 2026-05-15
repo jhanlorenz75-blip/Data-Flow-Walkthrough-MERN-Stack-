@@ -1,0 +1,179 @@
+# MERN Stack Data Flow Walkthrough (Student ↔ Course)
+
+This walkthrough creates a complete end-to-end flow:
+
+**React (frontend)** → **Express (backend REST API)** → **MongoDB (Mongoose model)** → **React UI**
+
+## What to build
+- Backend:
+  - `POST /students` → saves a student to MongoDB
+  - `GET /students` → fetches all students
+- Frontend:
+  - Form to submit `name` and `course`
+  - UI to display the list fetched from `GET /students`
+
+---
+
+## Step 1: Backend Setup
+
+### 1.1 Create backend project
+Create a folder:
+- `MERN-Data-Flow-Walkthrough/backend`
+
+In that folder run:
+
+```bash
+npm init -y
+npm install express mongoose cors
+```
+
+Validation criteria:
+- `package.json` exists
+- dependencies installed
+
+---
+
+### 1.2 Setup Express server
+Create `server.js` inside `backend/`.
+
+`server.js` responsibilities:
+- import express
+- enable `express.json()`
+- enable CORS
+- start server on port `5000`
+
+---
+
+### 1.3 Connect to MongoDB
+Use `mongoose.connect()`.
+
+Validation criteria:
+- DB connection successful
+- no connection errors
+
+---
+
+## Step 2: Create Schema and API
+
+### 2.1 Create simple schema
+Create a `Student` model with:
+- `name` (string)
+- `course` (string)
+
+---
+
+### 2.2 Create POST API
+Route:
+- `POST /students`
+
+Flow:
+1. Receive `{ name, course }` from frontend
+2. Create new `Student`
+3. Save to MongoDB
+4. Return JSON success response
+
+Validation criteria:
+- document saved
+- proper JSON response returned
+
+---
+
+### 2.3 Create GET API
+Route:
+- `GET /students`
+
+Flow:
+1. Fetch all records from MongoDB
+2. Send JSON array to frontend
+
+Validation criteria:
+- response visible in Postman/browser
+
+---
+
+## Step 3: Frontend Setup
+
+### 3.1 Create React app
+Create a folder:
+- `MERN-Data-Flow-Walkthrough/frontend`
+
+Run:
+
+```bash
+npx create-react-app frontend
+```
+
+Validation criteria:
+- React app runs
+- no compilation errors
+
+---
+
+### 3.2 Create Form Component
+Create a component with:
+- `name` input
+- `course` input
+- submit button
+
+Use `useState` for form values.
+
+Validation criteria:
+- inputs update state
+- form submits properly
+
+---
+
+### 3.3 Send data to backend
+On submit:
+- use `fetch()` or `axios`
+- POST to `http://localhost:5000/students`
+
+Validation criteria:
+- no CORS errors
+- success message shown
+
+---
+
+## Step 4: Fetch and Display Data
+
+### 4.1 Fetch data from backend
+When component loads:
+- use `useEffect`
+- call `GET http://localhost:5000/students`
+
+Validation criteria:
+- API called successfully
+- data stored in state
+
+---
+
+### 4.2 Display data on UI
+Render the list with `map()`.
+Validation criteria:
+- data displayed correctly
+- new entries appear after submission
+
+---
+
+## Step 5: Test complete data flow
+Test in order:
+1. Fill React form
+2. Submit (React → Express)
+3. Verify MongoDB has the new student
+4. Refresh UI (Express → React GET)
+5. Confirm list updates without errors
+
+Validation criteria:
+- full flow works
+- data persists in MongoDB
+- UI updates correctly
+
+---
+
+# Implementation files created by this prompt
+See:
+- `MERN-Data-Flow-Walkthrough/backend/server.js`
+- `MERN-Data-Flow-Walkthrough/backend/models/Student.js`
+- `MERN-Data-Flow-Walkthrough/frontend/src/App.js`
+
+
